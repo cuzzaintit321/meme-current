@@ -34,3 +34,9 @@ Worker entry point: `worker/index.js`. Persistent storage: `BUCKET` R2 binding.
 
 ## Deployment notes
 This version targets ChatGPT Sites on Cloudflare Workers with an R2 binding named `BUCKET`. It relies on Sites authentication headers; it is not a standalone Docker or Node server. The public repository contains application source only. The deployed workspace remains private. When deploying a separate copy, replace the Site project ID through the Sites registration workflow. The `.env.example` file documents configuration names; the Worker does not load that file automatically.
+
+## Commercial Licensing
+
+Original proprietary material is reserved to Jason Paul Edwards. Commercial use, redistribution, resale and white-label licensing require prior written authorization and agreed licensing fees, except where existing licenses, applicable law or GitHub terms permit otherwise. Third-party materials retain their respective licenses.
+
+For pricing and licensing inquiries, visit [jasonpauledwards.com](https://jasonpauledwards.com/). See [LICENSE](LICENSE) for applicable terms.
