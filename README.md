@@ -1,7 +1,19 @@
 ![Meme Current — Catch the internet’s best](assets/meme-current-cover.png)
 
 # Meme Current
+
+[![Automated checks](https://github.com/cuzzaintit321/meme-current/actions/workflows/validate.yml/badge.svg)](https://github.com/cuzzaintit321/meme-current/actions/workflows/validate.yml)
 Private workspace for discovering memes, downloading image files, and publishing photos to X, Facebook Pages, and Reddit.
+
+## Engineering overview
+
+A private content-curation workflow with provider-specific discovery, a review queue in R2 and explicit publishing actions. Permission confirmation and duplicate-delivery safeguards distinguish collection and evaluation from authorized distribution.
+
+**Source map**
+
+- [`worker`](worker) — Worker API and storage integration.
+- [`scripts`](scripts) — Build and mock-backed validation.
+- [`package.json`](package.json) — Tooling configuration.
 
 ## Implemented
 - Reddit hot image post discovery; X recent image search; connected Facebook Page photo discovery.
