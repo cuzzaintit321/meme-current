@@ -1,16 +1,43 @@
 name: Validate
+
 on: [push, pull_request, workflow_dispatch]
+
 permissions:
   contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
+    name: Lint, Test, Build, and Validate
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm test
-      - run: npm run build
-      - run: npm run validate
+
+      - name: Check JavaScript syntax
+        run: npm run lint
+
+      - name: Lint shell scripts
+        run: |
+          bash -n scripts/*.sh
+          shellcheck scripts/*.sh
+
+      - name: Run integration and unit tests
+        run: |
+          npm test
+          node --test
+
+      - name: Build worker artifact
+        run: npm run build
+
+      - name: Validate worker artifact
+        run: npm run validate
