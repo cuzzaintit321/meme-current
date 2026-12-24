@@ -1,10 +1,15 @@
 {
   "name": "meme-current",
+  "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "Private Cloudflare Worker and R2 workspace for meme discovery, verified image caching, and social publishing.",
   "type": "module",
   "scripts": {
+    "lint": "node --check worker/index.js scripts/*.mjs tests/*.mjs",
+    "test": "node scripts/check.mjs && node --test tests/*.test.mjs",
+    "test:unit": "node --test tests/*.test.mjs",
     "build": "bash scripts/build.sh",
-    "validate": "node scripts/validate-artifact.mjs",
-    "test": "node scripts/check.mjs"
+    "validate": "node scripts/validate-artifact.mjs"
   }
 }
